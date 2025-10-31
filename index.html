@@ -1,0 +1,4156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uşaklılar Derneği</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --primary: #8B4513;
+            --secondary: #A0522D;
+            --light: #F5F5DC;
+            --dark: #3E2723;
+            --accent: #D2691E;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #F44336;
+            --text: #5D4037;
+            --border: #BCAAA4;
+            --card-bg: #FFFFFF;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            --online: #4CAF50;
+            --offline: #9E9E9E;
+            --typing: #FF9800;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 70px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Auth Page Styles */
+        #auth-page {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            min-height: 100vh;
+        }
+
+        .auth-container {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: var(--shadow);
+            color: var(--text);
+            animation: fadeInUp 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .auth-header h1 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .auth-header p {
+            color: var(--text);
+            opacity: 0.8;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .auth-tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .auth-tab.active {
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(139, 69, 19, 0.1);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 10px;
+            top: 38px;
+            background: none;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .auth-btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .auth-btn:active {
+            transform: translateY(0);
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9rem;
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 8px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            position: relative;
+        }
+
+        .header-actions i {
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .header-actions i:hover {
+            transform: scale(1.1);
+        }
+
+        /* Navigation Styles */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--card-bg);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            z-index: 100;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        /* Story Styles */
+        .stories-container {
+            padding: 15px 10px;
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+            white-space: nowrap;
+            background-color: var(--card-bg);
+        }
+
+        .stories-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .story {
+            display: inline-block;
+            width: 70px;
+            text-align: center;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+
+        .story-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            padding: 2px;
+            margin: 0 auto 5px;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .story-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .story-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid white;
+        }
+
+        .story-username {
+            font-size: 0.7rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .story-add {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background-color: var(--primary);
+            color: white;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            border: 2px solid white;
+        }
+
+        /* Post Styles */
+        .post {
+            background-color: var(--card-bg);
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+        }
+
+        .post-user {
+            display: flex;
+            align-items: center;
+        }
+
+        .post-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid var(--primary);
+            object-fit: cover;
+        }
+
+        .post-user-info {
+            flex: 1;
+        }
+
+        .post-user-info h3 {
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+            display: flex;
+            align-items: center;
+        }
+
+        .post-user-info p {
+            font-size: 0.7rem;
+            color: #757575;
+        }
+
+        .post-privacy {
+            font-size: 0.8rem;
+            color: #757575;
+            cursor: pointer;
+        }
+
+        .post-content {
+            padding: 0 15px 10px;
+        }
+
+        .post-text {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .post-image {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            max-height: 400px;
+            object-fit: cover;
+        }
+
+        .post-image:hover {
+            transform: scale(1.02);
+        }
+
+        .post-video {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .post-audio {
+            width: 100%;
+            margin-bottom: 10px;
+            border-radius: 20px;
+        }
+
+        .post-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            background-color: #FFE0B2;
+            color: var(--primary);
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .tag:hover {
+            background-color: #FFCC80;
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            color: #757575;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .action-btn:hover {
+            background-color: #F5F5F5;
+        }
+
+        .action-btn.active {
+            color: var(--primary);
+        }
+
+        .action-btn i {
+            font-size: 1.1rem;
+        }
+
+        .action-count {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        /* Security Badge */
+        .security-badge {
+            display: flex;
+            align-items: center;
+            background-color: #E8F5E9;
+            padding: 8px 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .security-badge:hover {
+            background-color: #C8E6C9;
+        }
+
+        .security-badge i {
+            color: var(--success);
+            margin-right: 8px;
+            font-size: 1rem;
+        }
+
+        /* Profile Section */
+        .profile-header {
+            padding: 20px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            position: relative;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin: 0 auto 15px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            object-fit: cover;
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        .profile-name {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        .profile-bio {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+
+        .stat {
+            text-align: center;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        .stat:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .profile-edit-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 0.8rem;
+        }
+
+        .profile-edit-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Interest Tags */
+        .interests-section {
+            padding: 15px;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .interests-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .interest-tag {
+            background-color: var(--primary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .interest-tag:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Privacy Settings */
+        .privacy-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .privacy-option:hover {
+            background-color: #F5F5F5;
+        }
+
+        .privacy-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .privacy-label i {
+            color: var(--primary);
+        }
+
+        .toggle {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(20px);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 12px;
+            overflow: hidden;
+            transform: scale(0.9);
+            animation: scaleIn 0.3s ease forwards;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes scaleIn {
+            to { transform: scale(1); }
+        }
+
+        .modal-header {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            position: sticky;
+            top: 0;
+        }
+
+        .modal-body {
+            padding: 15px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .post-input {
+            width: 100%;
+            min-height: 120px;
+            border: none;
+            resize: none;
+            font-size: 1rem;
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .post-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(139, 69, 19, 0.1);
+        }
+
+        .media-preview {
+            margin-bottom: 15px;
+            text-align: center;
+            position: relative;
+        }
+
+        .media-preview img, .media-preview video {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 8px;
+        }
+
+        .remove-media {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .media-upload-options {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 15px;
+        }
+
+        .media-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            flex: 1;
+            margin: 0 5px;
+        }
+
+        .media-option:hover {
+            background-color: #F5F5F5;
+        }
+
+        .media-option i {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .privacy-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .privacy-option-btn {
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .privacy-option-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .privacy-option-btn:hover {
+            background-color: #F5F5F5;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 15px;
+            border-top: 1px solid var(--border);
+            position: sticky;
+            bottom: 0;
+            background: white;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: none;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .btn-secondary {
+            background-color: #E0E0E0;
+            color: var(--text);
+        }
+
+        .btn-secondary:hover {
+            background-color: #D6D6D6;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        /* Comments Section */
+        .comments-section {
+            margin-top: 15px;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+            display: none;
+        }
+
+        .comment {
+            display: flex;
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .comment:hover {
+            background-color: #F9F9F9;
+        }
+
+        .comment-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+            object-fit: cover;
+        }
+
+        .comment-content {
+            flex: 1;
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .comment-user {
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        .comment-time {
+            font-size: 0.7rem;
+            color: #757575;
+        }
+
+        .comment-text {
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .comment-action {
+            font-size: 0.7rem;
+            color: #757575;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .comment-action:hover {
+            color: var(--primary);
+        }
+
+        .add-comment {
+            display: flex;
+            margin-top: 10px;
+        }
+
+        .comment-input {
+            flex: 1;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 8px 15px;
+            font-size: 0.8rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .comment-input:focus {
+            border-color: var(--primary);
+        }
+
+        .comment-btn {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            margin-left: 5px;
+            transition: transform 0.3s ease;
+        }
+
+        .comment-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Events Section */
+        .events-container {
+            padding: 15px;
+        }
+
+        .event-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .event-title {
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .event-date {
+            background-color: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+        }
+
+        .event-description {
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .event-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .event-participants {
+            display: flex;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #757575;
+        }
+
+        .participant-avatars {
+            display: flex;
+            margin-left: 5px;
+        }
+
+        .participant-avatar {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid white;
+            margin-left: -5px;
+            object-fit: cover;
+        }
+
+        .event-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .event-btn:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Settings Page */
+        .settings-option {
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .settings-option:hover {
+            background-color: #F5F5F5;
+        }
+
+        .settings-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .settings-label i {
+            color: var(--primary);
+            width: 20px;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .badge {
+            background-color: var(--accent);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 0.6rem;
+            margin-left: 5px;
+        }
+
+        .online-indicator {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--online);
+            border: 2px solid white;
+        }
+
+        .offline-indicator {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--offline);
+            border: 2px solid white;
+        }
+
+        .typing-indicator {
+            display: none;
+            font-size: 0.7rem;
+            color: var(--typing);
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        /* Animation for new content */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .new-content {
+            animation: slideIn 0.5s ease;
+        }
+
+        /* File Input */
+        .file-input {
+            display: none;
+        }
+
+        /* Media Player */
+        .media-player {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        /* Tab Styles */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 15px;
+        }
+
+        .tab {
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            border-bottom: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Search Page */
+        .search-container {
+            padding: 15px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(139, 69, 19, 0.1);
+        }
+
+        .search-results {
+            margin-top: 15px;
+        }
+
+        .user-result {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .user-result:hover {
+            background-color: #F5F5F5;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .user-info h3 {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info p {
+            font-size: 0.8rem;
+            color: #757575;
+        }
+
+        /* Messaging Page */
+        .messages-container {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 140px);
+        }
+
+        .conversation-list {
+            margin-bottom: 15px;
+            max-height: 40%;
+            overflow-y: auto;
+        }
+
+        .conversation-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            position: relative;
+        }
+
+        .conversation-item:hover {
+            background-color: #F5F5F5;
+        }
+
+        .conversation-item.active {
+            background-color: #FFE0B2;
+        }
+
+        .conversation-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .conversation-info {
+            flex: 1;
+        }
+
+        .conversation-info h3 {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .conversation-info p {
+            font-size: 0.8rem;
+            color: #757575;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .conversation-time {
+            font-size: 0.7rem;
+            color: #757575;
+        }
+
+        .chat-container {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            height: 60%;
+            display: flex;
+            flex-direction: column;
+            background-color: #f9f9f9;
+        }
+
+        .chat-header {
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .chat-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+            object-fit: cover;
+            position: relative;
+        }
+
+        .chat-user-info h3 {
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+
+        .chat-user-info p {
+            font-size: 0.7rem;
+            color: #757575;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .message.received {
+            align-self: flex-start;
+            background-color: #F0F0F0;
+        }
+
+        .message.sent {
+            align-self: flex-end;
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .message-text {
+            margin-bottom: 5px;
+            word-wrap: break-word;
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            opacity: 0.7;
+            text-align: right;
+        }
+
+        .chat-input-container {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid var(--border);
+            background-color: white;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary);
+        }
+
+        .send-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 20px;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Notification Styles */
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notification-item {
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .notification-item:hover {
+            background-color: #F5F5F5;
+        }
+
+        .notification-item.unread {
+            background-color: #E3F2FD;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 300;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideUp 0.3s ease;
+            max-width: 90%;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .toast.success {
+            background-color: var(--success);
+        }
+
+        .toast.error {
+            background-color: var(--danger);
+        }
+
+        .toast.warning {
+            background-color: var(--warning);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 480px) {
+            .container {
+                box-shadow: none;
+            }
+            
+            .auth-container {
+                padding: 20px;
+            }
+            
+            .post-actions {
+                flex-wrap: wrap;
+            }
+            
+            .action-btn {
+                flex: 1;
+                justify-content: center;
+            }
+
+            .media-upload-options {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .media-option {
+                margin: 0;
+            }
+        }
+
+        /* Dark Mode Support */
+        .dark-mode {
+            --light: #2E2E2E;
+            --card-bg: #424242;
+            --text: #E0E0E0;
+            --dark: #F5F5F5;
+            --border: #616161;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Security Level Indicator */
+        .security-level {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            margin-top: 5px;
+        }
+
+        .security-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .security-weak {
+            background-color: var(--danger);
+        }
+
+        .security-medium {
+            background-color: var(--warning);
+        }
+
+        .security-strong {
+            background-color: var(--success);
+        }
+
+        /* Reaction Picker */
+        .reaction-picker {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            background: white;
+            border-radius: 20px;
+            padding: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: none;
+            z-index: 10;
+        }
+
+        .reaction-option {
+            font-size: 1.2rem;
+            padding: 5px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .reaction-option:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Authentication Page -->
+    <div id="auth-page" class="page active">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1><i class="fas fa-hands-helping"></i> Uşaklılar Derneği</h1>
+                <p>Hemşehrilerimizle bağlantı kurun</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <div class="auth-tab active" data-tab="login">Giriş Yap</div>
+                <div class="auth-tab" data-tab="register">Kayıt Ol</div>
+            </div>
+            
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <input type="text" class="form-input" id="login-username" placeholder="Kullanıcı adı veya e-posta" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-input" id="login-password" placeholder="Şifre" required>
+                    <button type="button" class="password-toggle" id="login-password-toggle">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+                <button type="submit" class="auth-btn">Giriş Yap</button>
+                <div class="auth-footer">
+                    <a href="#" id="forgot-password">Şifremi unuttum</a>
+                </div>
+            </form>
+            
+            <form id="register-form" class="auth-form">
+                <div class="form-group">
+                    <input type="text" class="form-input" id="register-fullname" placeholder="Ad Soyad" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" class="form-input" id="register-username" placeholder="Kullanıcı adı" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-input" id="register-email" placeholder="E-posta" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-input" id="register-password" placeholder="Şifre" required>
+                    <button type="button" class="password-toggle" id="register-password-toggle">
+                        <i class="far fa-eye"></i>
+                    </button>
+                    <div class="security-level" id="password-strength">
+                        <span>Güvenlik:</span>
+                        <div class="security-dot security-weak"></div>
+                        <div class="security-dot"></div>
+                        <div class="security-dot"></div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-input" id="register-confirm-password" placeholder="Şifre Tekrar" required>
+                    <button type="button" class="password-toggle" id="register-confirm-password-toggle">
+                        <i class="far fa-eye"></i>
+                    </button>
+                </div>
+                <button type="submit" class="auth-btn">Kayıt Ol</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App Container (Initially Hidden) -->
+    <div id="app-container" class="container" style="display: none;">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-hands-helping"></i>
+                Uşaklılar Derneği
+            </div>
+            <div class="header-actions">
+                <i class="fas fa-search" id="search-btn"></i>
+                <i class="fas fa-comment-alt" id="messages-btn">
+                    <span class="notification-badge" id="message-notification-count" style="display: none;">0</span>
+                </i>
+                <i class="fas fa-bell" id="notifications-btn">
+                    <span class="notification-badge" id="notification-count" style="display: none;">0</span>
+                </i>
+                <i class="fas fa-cog" id="settings-btn"></i>
+            </div>
+        </header>
+
+        <!-- Security Badge -->
+        <div class="security-badge" id="security-info">
+            <i class="fas fa-shield-alt"></i>
+            <span>Güvenli Uşaklılar Platformu - Üye verileriniz korunuyor</span>
+        </div>
+
+        <!-- Feed Page -->
+        <div id="feed-page" class="page active">
+            <!-- Stories -->
+            <div class="stories-container">
+                <div class="story" id="my-story">
+                    <div class="story-avatar">
+                        <img src="https://i.pravatar.cc/150?img=1" alt="Kullanıcı">
+                        <div class="story-add">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                    </div>
+                    <div class="story-username">Hikayen</div>
+                </div>
+                <!-- Stories will be loaded dynamically -->
+            </div>
+
+            <!-- Posts -->
+            <div id="posts-container">
+                <!-- Posts will be loaded here dynamically -->
+            </div>
+        </div>
+
+        <!-- Search Page -->
+        <div id="search-page" class="page">
+            <div class="search-container">
+                <input type="text" class="search-input" id="user-search-input" placeholder="Kullanıcı ara...">
+                <div class="search-results" id="search-results">
+                    <!-- Search results will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages Page -->
+        <div id="messages-page" class="page">
+            <div class="messages-container">
+                <div class="conversation-list" id="conversation-list">
+                    <!-- Conversations will be loaded here -->
+                </div>
+                
+                <div class="chat-container" id="chat-container">
+                    <div class="chat-header" id="chat-header" style="display: none;">
+                        <img src="" alt="Kullanıcı" class="chat-avatar" id="chat-user-avatar">
+                        <div class="chat-user-info">
+                            <h3 id="chat-user-name"></h3>
+                            <p id="chat-user-status">Çevrimiçi</p>
+                            <div class="typing-indicator" id="typing-indicator"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message-info" id="no-chat-selected" style="text-align: center; padding: 20px; color: #757575;">
+                            <i class="fas fa-comments" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                            <p>Bir sohbet seçin veya yeni bir mesaj başlatın</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-container" id="chat-input-container" style="display: none;">
+                        <input type="text" class="chat-input" id="chat-input" placeholder="Mesaj yaz...">
+                        <button class="send-btn" id="send-message-btn"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications Page -->
+        <div id="notifications-page" class="page">
+            <div class="interests-section">
+                <h2 class="section-title">Bildirimler</h2>
+                <div id="notifications-list">
+                    <!-- Notifications will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Members Page -->
+        <div id="members-page" class="page">
+            <div class="interests-section">
+                <h2 class="section-title">Üyeler <span id="members-count">(247)</span></h2>
+                <div id="members-list">
+                    <!-- Members will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profile-page" class="page">
+            <div class="profile-header">
+                <img src="https://i.pravatar.cc/150?img=1" alt="Profil" class="profile-avatar" id="profile-avatar">
+                <button class="profile-edit-btn" id="edit-profile-btn"><i class="fas fa-edit"></i> Düzenle</button>
+                <h1 class="profile-name" id="profile-name">Mehmet Uşaklı</h1>
+                <p class="profile-bio" id="profile-bio">Uşak Merkez • Dernek Üyesi • 5 yıldır platformda</p>
+                <div class="profile-stats">
+                    <div class="stat" id="stat-followers">
+                        <div class="stat-value">156</div>
+                        <div class="stat-label">Takipçi</div>
+                    </div>
+                    <div class="stat" id="stat-following">
+                        <div class="stat-value">89</div>
+                        <div class="stat-label">Takip</div>
+                    </div>
+                    <div class="stat" id="stat-posts">
+                        <div class="stat-value">47</div>
+                        <div class="stat-label">Gönderi</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="interests-section">
+                <h2 class="section-title">İlgi Alanlarım</h2>
+                <div class="interests-container" id="profile-interests">
+                    <!-- Interests will be loaded here -->
+                </div>
+            </div>
+
+            <div class="interests-section">
+                <h2 class="section-title">Gönderilerim</h2>
+                <div id="user-posts">
+                    <!-- User posts will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div id="settings-page" class="page">
+            <div class="interests-section">
+                <h2 class="section-title">Hesap Ayarları</h2>
+                
+                <div class="privacy-option" id="edit-profile-settings">
+                    <div class="privacy-label">
+                        <i class="fas fa-user-edit"></i>
+                        <span>Profil Bilgilerini Düzenle</span>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="privacy-option">
+                    <div class="privacy-label">
+                        <i class="fas fa-bell"></i>
+                        <span>Bildirim Ayarları</span>
+                    </div>
+                    <div class="toggle">
+                        <input type="checkbox" id="notifications-toggle" checked>
+                        <span class="slider"></span>
+                    </div>
+                </div>
+                
+                <div class="privacy-option">
+                    <div class="privacy-label">
+                        <i class="fas fa-lock"></i>
+                        <span>Gizlilik Ayarları</span>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="privacy-option">
+                    <div class="privacy-label">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Güvenlik Ayarları</span>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="privacy-option">
+                    <div class="privacy-label">
+                        <i class="fas fa-moon"></i>
+                        <span>Karanlık Mod</span>
+                    </div>
+                    <div class="toggle">
+                        <input type="checkbox" id="dark-mode-toggle">
+                        <span class="slider"></span>
+                    </div>
+                </div>
+                
+                <div class="privacy-option">
+                    <div class="privacy-label">
+                        <i class="fas fa-language"></i>
+                        <span>Dil Seçenekleri</span>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="privacy-option">
+                    <div class="privacy-label">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Yardım & Destek</span>
+                    </div>
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                
+                <div class="privacy-option" id="logout-btn">
+                    <div class="privacy-label">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Çıkış Yap</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item active" data-page="feed-page">
+                <i class="fas fa-home"></i>
+                <span>Ana Sayfa</span>
+            </div>
+            <div class="nav-item" data-page="search-page">
+                <i class="fas fa-search"></i>
+                <span>Ara</span>
+            </div>
+            <div class="nav-item" id="create-post-btn">
+                <i class="fas fa-plus-circle"></i>
+                <span>Paylaş</span>
+            </div>
+            <div class="nav-item" data-page="messages-page">
+                <i class="fas fa-comment-alt"></i>
+                <span>Mesajlar</span>
+            </div>
+            <div class="nav-item" data-page="profile-page">
+                <i class="fas fa-user"></i>
+                <span>Profil</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Post Modal -->
+    <div class="modal" id="create-post-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Gönderi Oluştur</h3>
+                <i class="fas fa-times" id="close-modal"></i>
+            </div>
+            <div class="modal-body">
+                <textarea class="post-input" placeholder="Uşaklı hemşehrilerimle neler paylaşmak istiyorsunuz?" id="post-text-input"></textarea>
+                
+                <div class="media-preview" id="media-preview"></div>
+                
+                <div class="media-upload-options">
+                    <div class="media-option" id="upload-image">
+                        <i class="fas fa-image"></i>
+                        <span>Fotoğraf</span>
+                        <input type="file" accept="image/*" class="file-input" id="image-input">
+                    </div>
+                    <div class="media-option" id="upload-video">
+                        <i class="fas fa-video"></i>
+                        <span>Video</span>
+                        <input type="file" accept="video/*" class="file-input" id="video-input">
+                    </div>
+                    <div class="media-option" id="upload-audio">
+                        <i class="fas fa-music"></i>
+                        <span>Ses</span>
+                        <input type="file" accept="audio/*" class="file-input" id="audio-input">
+                    </div>
+                </div>
+                
+                <div class="privacy-selector">
+                    <div class="privacy-option-btn active" data-privacy="public">
+                        <i class="fas fa-globe-americas"></i>
+                        <span>Tüm Üyelere Açık</span>
+                    </div>
+                    <div class="privacy-option-btn" data-privacy="friends">
+                        <i class="fas fa-user-friends"></i>
+                        <span>Sadece Takipçiler</span>
+                    </div>
+                    <div class="privacy-option-btn" data-privacy="private">
+                        <i class="fas fa-lock"></i>
+                        <span>Yalnızca Ben</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="cancel-post">İptal</button>
+                <button class="btn btn-primary" id="publish-post">Paylaş</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="edit-profile-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Profili Düzenle</h3>
+                <i class="fas fa-times" id="close-edit-modal"></i>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Profil Fotoğrafı</label>
+                    <div style="text-align: center; margin-bottom: 15px;">
+                        <img src="https://i.pravatar.cc/150?img=1" alt="Profil" class="profile-avatar" id="edit-profile-avatar" style="width: 100px; height: 100px;">
+                        <div style="margin-top: 10px;">
+                            <button class="btn btn-secondary" id="change-avatar-btn">Fotoğraf Değiştir</button>
+                            <input type="file" accept="image/*" class="file-input" id="avatar-input">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Ad Soyad</label>
+                    <input type="text" class="form-input" id="edit-name-input" value="Mehmet Uşaklı">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Biyografi</label>
+                    <textarea class="form-input form-textarea" id="edit-bio-input">Uşak Merkez • Dernek Üyesi • 5 yıldır platformda</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Konum</label>
+                    <input type="text" class="form-input" id="edit-location-input" value="Uşak Merkez">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">İlgi Alanları</label>
+                    <div class="interests-container" id="edit-interests-container">
+                        <!-- Interests will be loaded here -->
+                    </div>
+                    <input type="text" class="form-input" id="new-interest-input" placeholder="Yeni ilgi alanı ekle" style="margin-top: 10px;">
+                    <button class="btn btn-secondary" id="add-interest-btn" style="margin-top: 5px; width: 100%;">Ekle</button>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="cancel-edit">İptal</button>
+                <button class="btn btn-primary" id="save-profile">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story View Modal -->
+    <div class="modal" id="story-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="story-user">Hikaye</h3>
+                <i class="fas fa-times" id="close-story"></i>
+            </div>
+            <div class="modal-body">
+                <img src="" alt="Hikaye" id="story-image" style="width: 100%; border-radius: 8px;">
+                <p id="story-text" style="margin-top: 15px; text-align: center;"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container"></div>
+
+    <script>
+        // Uygulama veritabanı
+        let users = JSON.parse(localStorage.getItem('usaklilarUsers')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        let posts = JSON.parse(localStorage.getItem('usaklilarPosts')) || [];
+        let messages = JSON.parse(localStorage.getItem('usaklilarMessages')) || [];
+        let notifications = JSON.parse(localStorage.getItem('usaklilarNotifications')) || [];
+        let stories = JSON.parse(localStorage.getItem('usaklilarStories')) || [];
+        let activeChats = {};
+
+        // Uygulama başlatma
+        document.addEventListener('DOMContentLoaded', function() {
+            if (currentUser) {
+                showApp();
+                initApp();
+            } else {
+                showAuth();
+            }
+            
+            initAuth();
+        });
+
+        // Kimlik doğrulama işlemleri
+        function initAuth() {
+            // Tab değiştirme
+            document.querySelectorAll('.auth-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+                    
+                    // Tüm tabları ve formları deaktif et
+                    document.querySelectorAll('.auth-tab').forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    document.querySelectorAll('.auth-form').forEach(f => {
+                        f.classList.remove('active');
+                    });
+                    
+                    // Seçilen tabı ve formu aktif et
+                    this.classList.add('active');
+                    document.getElementById(`${tabName}-form`).classList.add('active');
+                });
+            });
+            
+            // Şifre göster/gizle
+            document.querySelectorAll('.password-toggle').forEach(toggle => {
+                toggle.addEventListener('click', function() {
+                    const input = this.parentElement.querySelector('input');
+                    const icon = this.querySelector('i');
+                    
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        icon.classList.remove('fa-eye');
+                        icon.classList.add('fa-eye-slash');
+                    } else {
+                        input.type = 'password';
+                        icon.classList.remove('fa-eye-slash');
+                        icon.classList.add('fa-eye');
+                    }
+                });
+            });
+            
+            // Şifre güvenlik kontrolü
+            document.getElementById('register-password').addEventListener('input', function() {
+                checkPasswordStrength(this.value);
+            });
+            
+            // Giriş formu
+            document.getElementById('login-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('login-username').value;
+                const password = document.getElementById('login-password').value;
+                
+                // Giriş işlemini simüle et
+                showToast('Giriş yapılıyor...', 'info');
+                
+                setTimeout(() => {
+                    // Kullanıcıyı doğrula
+                    const user = users.find(u => 
+                        (u.username === username || u.email === username) && u.password === password
+                    );
+                    
+                    if (user) {
+                        currentUser = user;
+                        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                        showToast('Başarıyla giriş yapıldı!', 'success');
+                        showApp();
+                        initApp();
+                    } else {
+                        showToast('Kullanıcı adı veya şifre hatalı!', 'error');
+                    }
+                }, 1000);
+            });
+            
+            // Kayıt formu
+            document.getElementById('register-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const fullname = document.getElementById('register-fullname').value;
+                const username = document.getElementById('register-username').value;
+                const email = document.getElementById('register-email').value;
+                const password = document.getElementById('register-password').value;
+                const confirmPassword = document.getElementById('register-confirm-password').value;
+                
+                // Doğrulamalar
+                if (password !== confirmPassword) {
+                    showToast('Şifreler eşleşmiyor!', 'error');
+                    return;
+                }
+                
+                if (users.find(u => u.username === username)) {
+                    showToast('Bu kullanıcı adı zaten kullanılıyor!', 'error');
+                    return;
+                }
+                
+                if (users.find(u => u.email === email)) {
+                    showToast('Bu e-posta adresi zaten kayıtlı!', 'error');
+                    return;
+                }
+                
+                // Şifre güvenlik kontrolü
+                if (checkPasswordStrength(password) < 2) {
+                    showToast('Lütfen daha güvenli bir şifre seçin!', 'warning');
+                    return;
+                }
+                
+                // Kayıt işlemini simüle et
+                showToast('Hesap oluşturuluyor...', 'info');
+                
+                setTimeout(() => {
+                    // Yeni kullanıcı oluştur
+                    const newUser = {
+                        id: Date.now(),
+                        fullname,
+                        username,
+                        email,
+                        password,
+                        avatar: `https://i.pravatar.cc/150?img=${Math.floor(Math.random() * 70) + 1}`,
+                        bio: `${fullname} • Uşaklılar Derneği Üyesi`,
+                        location: 'Uşak',
+                        interests: ['Uşak Tarihi', 'Yöresel Yemekler', 'Dayanışma'],
+                        followers: [],
+                        following: [],
+                        posts: [],
+                        joinedDate: new Date().toISOString(),
+                        isOnline: true,
+                        lastSeen: new Date().toISOString()
+                    };
+                    
+                    users.push(newUser);
+                    localStorage.setItem('usaklilarUsers', JSON.stringify(users));
+                    
+                    currentUser = newUser;
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    
+                    showToast('Hesabınız başarıyla oluşturuldu!', 'success');
+                    showApp();
+                    initApp();
+                }, 1500);
+            });
+            
+            // Şifremi unuttum
+            document.getElementById('forgot-password').addEventListener('click', function(e) {
+                e.preventDefault();
+                showToast('Şifre sıfırlama bağlantısı e-posta adresinize gönderildi!', 'info');
+            });
+        }
+
+        // Şifre güvenlik kontrolü
+        function checkPasswordStrength(password) {
+            const strengthIndicator = document.getElementById('password-strength');
+            const dots = strengthIndicator.querySelectorAll('.security-dot');
+            
+            // Güvenlik seviyesini sıfırla
+            dots.forEach(dot => {
+                dot.style.backgroundColor = '#E0E0E0';
+            });
+            
+            let strength = 0;
+            
+            // Uzunluk kontrolü
+            if (password.length >= 8) strength++;
+            
+            // Büyük/küçük harf kontrolü
+            if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+            
+            // Rakam ve özel karakter kontrolü
+            if (/\d/.test(password) && /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) strength++;
+            
+            // Güvenlik seviyesini göster
+            for (let i = 0; i < strength; i++) {
+                if (i === 0) {
+                    dots[i].style.backgroundColor = 'var(--danger)';
+                } else if (i === 1) {
+                    dots[i].style.backgroundColor = 'var(--warning)';
+                } else {
+                    dots[i].style.backgroundColor = 'var(--success)';
+                }
+            }
+            
+            return strength;
+        }
+
+        // Uygulama işlemleri
+        function initApp() {
+            if (!currentUser) return;
+            
+            // Örnek verileri yükle (ilk çalıştırmada)
+            if (users.length === 1) {
+                loadSampleData();
+            }
+            
+            // Kullanıcı bilgilerini güncelle
+            updateProfileInfo();
+            
+            // Navigasyon işlevselliği
+            initNavigation();
+            
+            // Gönderi işlevselliği
+            initPosts();
+            
+            // Arama işlevselliği
+            initSearch();
+            
+            // Mesajlaşma işlevselliği
+            initMessaging();
+            
+            // Bildirim işlevselliği
+            initNotifications();
+            
+            // Ayarlar işlevselliği
+            initSettings();
+            
+            // Profil düzenleme işlevselliği
+            initProfileEdit();
+            
+            // Hikayeler işlevselliği
+            initStories();
+            
+            // Sayfaları yükle
+            loadFeed();
+            loadMembers();
+            updateNotificationCount();
+            
+            // Çevrimiçi durumu güncelle
+            updateOnlineStatus();
+        }
+
+        // Örnek verileri yükle
+        function loadSampleData() {
+            // Örnek kullanıcılar
+            const sampleUsers = [
+                {
+                    id: 2,
+                    fullname: "Ahmet Yılmaz",
+                    username: "ahmet_yilmaz",
+                    email: "ahmet@example.com",
+                    password: "123456",
+                    avatar: "https://i.pravatar.cc/150?img=5",
+                    bio: "Uşak Merkez • Dernek Üyesi • 3 yıldır platformda",
+                    location: "Uşak Merkez",
+                    interests: ["Uşak Tarihi", "Spor", "Müzik"],
+                    followers: [1],
+                    following: [1],
+                    posts: [1],
+                    joinedDate: new Date(Date.now() - 365 * 24 * 60 * 60 * 1000).toISOString(),
+                    isOnline: true,
+                    lastSeen: new Date().toISOString()
+                },
+                {
+                    id: 3,
+                    fullname: "Ayşe Demir",
+                    username: "ayse_demir",
+                    email: "ayse@example.com",
+                    password: "123456",
+                    avatar: "https://i.pravatar.cc/150?img=6",
+                    bio: "Eşme • Dernek Üyesi • 2 yıldır platformda",
+                    location: "Eşme",
+                    interests: ["Yemek", "Seyahat", "Sanat"],
+                    followers: [1],
+                    following: [1],
+                    posts: [2],
+                    joinedDate: new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString(),
+                    isOnline: false,
+                    lastSeen: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString()
+                },
+                {
+                    id: 4,
+                    fullname: "Mehmet Kaya",
+                    username: "mehmet_kaya",
+                    email: "mehmet@example.com",
+                    password: "123456",
+                    avatar: "https://i.pravatar.cc/150?img=7",
+                    bio: "Banaz • Dernek Üyesi • 1 yıldır platformda",
+                    location: "Banaz",
+                    interests: ["Teknoloji", "Doğa", "Fotoğrafçılık"],
+                    followers: [1],
+                    following: [1],
+                    posts: [3],
+                    joinedDate: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString(),
+                    isOnline: true,
+                    lastSeen: new Date().toISOString()
+                }
+            ];
+            
+            sampleUsers.forEach(user => users.push(user));
+            localStorage.setItem('usaklilarUsers', JSON.stringify(users));
+            
+            // Örnek gönderiler
+            const samplePosts = [
+                {
+                    id: 1,
+                    userId: 2,
+                    user: {
+                        name: "Ahmet Yılmaz",
+                        username: "ahmet_yilmaz",
+                        avatar: "https://i.pravatar.cc/150?img=5"
+                    },
+                    text: "Uşak'tan getirdiğim halıları satıyorum. İlgilenen hemşehrilerim mesaj atabilir. #UşakHalısı #ElSanatları #Alışveriş",
+                    image: "https://images.unsplash.com/photo-1584362917165-526a968579e8?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    tags: ["UşakHalısı", "ElSanatları", "Alışveriş"],
+                    privacy: "public",
+                    timestamp: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+                    likes: [1, 3, 4],
+                    comments: [
+                        {
+                            id: 1,
+                            userId: 3,
+                            user: {
+                                name: "Ayşe Demir",
+                                username: "ayse_demir",
+                                avatar: "https://i.pravatar.cc/150?img=6"
+                            },
+                            text: "Çok güzel bir halı! Fiyatı ne kadar?",
+                            timestamp: new Date(Date.now() - 23 * 60 * 60 * 1000).toISOString()
+                        },
+                        {
+                            id: 2,
+                            userId: 2,
+                            user: {
+                                name: "Ahmet Yılmaz",
+                                username: "ahmet_yilmaz",
+                                avatar: "https://i.pravatar.cc/150?img=5"
+                            },
+                            text: "Teşekkürler! Detayları özelden konuşalım.",
+                            timestamp: new Date(Date.now() - 22 * 60 * 60 * 1000).toISOString()
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    userId: 3,
+                    user: {
+                        name: "Ayşe Demir",
+                        username: "ayse_demir",
+                        avatar: "https://i.pravatar.cc/150?img=6"
+                    },
+                    text: "Bu hafta sonu Uşak'ta düzenlenecek kültür festivaline gidiyorum. Katılmak isteyen var mı? #Uşak #Kültür #Festival",
+                    tags: ["Uşak", "Kültür", "Festival"],
+                    privacy: "public",
+                    timestamp: new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString(),
+                    likes: [1, 2],
+                    comments: []
+                },
+                {
+                    id: 3,
+                    userId: 4,
+                    user: {
+                        name: "Mehmet Kaya",
+                        username: "mehmet_kaya",
+                        avatar: "https://i.pravatar.cc/150?img=7"
+                    },
+                    text: "Uşak'ın meşhur tarhana çorbası tarifimi paylaşıyorum! #UşakMutfagi #Tarhana #YöreselLezzetler",
+                    image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    tags: ["UşakMutfagi", "Tarhana", "YöreselLezzetler"],
+                    privacy: "public",
+                    timestamp: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(),
+                    likes: [1, 2, 3],
+                    comments: [
+                        {
+                            id: 3,
+                            userId: 1,
+                            user: {
+                                name: currentUser.fullname,
+                                username: currentUser.username,
+                                avatar: currentUser.avatar
+                            },
+                            text: "Harika görünüyor! Deneyeceğim.",
+                            timestamp: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString()
+                        }
+                    ]
+                }
+            ];
+            
+            samplePosts.forEach(post => posts.push(post));
+            localStorage.setItem('usaklilarPosts', JSON.stringify(posts));
+            
+            // Örnek mesajlar
+            const sampleMessages = [
+                {
+                    id: 1,
+                    conversationId: "1_2",
+                    from: 2,
+                    to: 1,
+                    text: "Merhaba! Halı ile ilgili detayları konuşabilir miyiz?",
+                    timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+                    read: true
+                },
+                {
+                    id: 2,
+                    conversationId: "1_2",
+                    from: 1,
+                    to: 2,
+                    text: "Tabii ki, size nasıl yardımcı olabilirim?",
+                    timestamp: new Date(Date.now() - 1.5 * 60 * 60 * 1000).toISOString(),
+                    read: true
+                },
+                {
+                    id: 3,
+                    conversationId: "1_2",
+                    from: 2,
+                    to: 1,
+                    text: "Halının boyutları ve fiyatı hakkında bilgi alabilir miyim?",
+                    timestamp: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(),
+                    read: false
+                },
+                {
+                    id: 4,
+                    conversationId: "1_3",
+                    from: 3,
+                    to: 1,
+                    text: "Merhaba! Festival hakkında konuşmak istemiştim.",
+                    timestamp: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString(),
+                    read: true
+                }
+            ];
+            
+            sampleMessages.forEach(message => messages.push(message));
+            localStorage.setItem('usaklilarMessages', JSON.stringify(messages));
+            
+            // Örnek bildirimler
+            const sampleNotifications = [
+                {
+                    id: 1,
+                    userId: 1,
+                    type: "like",
+                    fromUser: {
+                        id: 2,
+                        name: "Ahmet Yılmaz",
+                        username: "ahmet_yilmaz",
+                        avatar: "https://i.pravatar.cc/150?img=5"
+                    },
+                    postId: 3,
+                    text: "gönderinizi beğendi",
+                    timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+                    read: false
+                },
+                {
+                    id: 2,
+                    userId: 1,
+                    type: "comment",
+                    fromUser: {
+                        id: 3,
+                        name: "Ayşe Demir",
+                        username: "ayse_demir",
+                        avatar: "https://i.pravatar.cc/150?img=6"
+                    },
+                    postId: 3,
+                    text: "gönderinize yorum yaptı: 'Harika görünüyor! Deneyeceğim.'",
+                    timestamp: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(),
+                    read: false
+                },
+                {
+                    id: 3,
+                    userId: 1,
+                    type: "follow",
+                    fromUser: {
+                        id: 4,
+                        name: "Mehmet Kaya",
+                        username: "mehmet_kaya",
+                        avatar: "https://i.pravatar.cc/150?img=7"
+                    },
+                    text: "sizi takip etmeye başladı",
+                    timestamp: new Date(Date.now() - 30 * 60 * 1000).toISOString(),
+                    read: true
+                }
+            ];
+            
+            sampleNotifications.forEach(notification => notifications.push(notification));
+            localStorage.setItem('usaklilarNotifications', JSON.stringify(notifications));
+            
+            // Örnek hikayeler
+            const sampleStories = [
+                {
+                    id: 1,
+                    userId: 2,
+                    user: {
+                        name: "Ahmet Yılmaz",
+                        username: "ahmet_yilmaz",
+                        avatar: "https://i.pravatar.cc/150?img=5"
+                    },
+                    image: "https://images.unsplash.com/photo-1540541338287-41700207dee6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    text: "Yeni halılarım geldi!",
+                    timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+                    expiresAt: new Date(Date.now() + 22 * 60 * 60 * 1000).toISOString()
+                },
+                {
+                    id: 2,
+                    userId: 3,
+                    user: {
+                        name: "Ayşe Demir",
+                        username: "ayse_demir",
+                        avatar: "https://i.pravatar.cc/150?img=6"
+                    },
+                    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+                    text: "Doğa yürüyüşü harikaydı!",
+                    timestamp: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(),
+                    expiresAt: new Date(Date.now() + 19 * 60 * 60 * 1000).toISOString()
+                }
+            ];
+            
+            sampleStories.forEach(story => stories.push(story));
+            localStorage.setItem('usaklilarStories', JSON.stringify(stories));
+        }
+
+        // Navigasyon işlevselliği
+        function initNavigation() {
+            // Navigasyon öğeleri
+            document.querySelectorAll('.nav-item').forEach(item => {
+                if (item.id !== 'create-post-btn') {
+                    item.addEventListener('click', function() {
+                        // Tüm nav öğelerinden active classını kaldır
+                        document.querySelectorAll('.nav-item').forEach(nav => {
+                            nav.classList.remove('active');
+                        });
+                        
+                        // Tıklanan nav öğesine active classını ekle
+                        this.classList.add('active');
+                        
+                        // Tüm sayfaları gizle
+                        document.querySelectorAll('.page').forEach(page => {
+                            page.classList.remove('active');
+                        });
+                        
+                        // Seçilen sayfayı göster
+                        const pageId = this.getAttribute('data-page');
+                        document.getElementById(pageId).classList.add('active');
+                        
+                        // Sayfa özel yüklemeler
+                        if (pageId === 'feed-page') {
+                            loadFeed();
+                            loadStories();
+                        } else if (pageId === 'search-page') {
+                            // Arama sayfası özel işlemler
+                        } else if (pageId === 'messages-page') {
+                            loadConversations();
+                        } else if (pageId === 'notifications-page') {
+                            loadNotifications();
+                        } else if (pageId === 'members-page') {
+                            loadMembers();
+                        } else if (pageId === 'profile-page') {
+                            loadUserProfile();
+                        }
+                    });
+                }
+            });
+
+            // Ayarlar butonu
+            document.getElementById('settings-btn').addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                document.getElementById('settings-page').classList.add('active');
+            });
+
+            // Arama butonu
+            document.getElementById('search-btn').addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                document.getElementById('search-page').classList.add('active');
+            });
+
+            // Mesajlar butonu
+            document.getElementById('messages-btn').addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                document.getElementById('messages-page').classList.add('active');
+                loadConversations();
+            });
+
+            // Bildirimler butonu
+            document.getElementById('notifications-btn').addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                document.getElementById('notifications-page').classList.add('active');
+                loadNotifications();
+                
+                // Tüm bildirimleri okundu olarak işaretle
+                markAllNotificationsAsRead();
+            });
+        }
+
+        // Hikayeler işlevselliği
+        function initStories() {
+            // Hikaye ekleme butonu
+            document.getElementById('my-story').addEventListener('click', function() {
+                showToast('Hikaye ekleme özelliği yakında gelecek!', 'info');
+            });
+            
+            // Hikayeleri yükle
+            loadStories();
+        }
+
+        // Hikayeleri yükle
+        function loadStories() {
+            const storiesContainer = document.querySelector('.stories-container');
+            // Mevcut hikayeleri temizle (ilk hikaye hariç)
+            while (storiesContainer.children.length > 1) {
+                storiesContainer.removeChild(storiesContainer.lastChild);
+            }
+            
+            // Süresi dolmamış hikayeleri filtrele
+            const activeStories = stories.filter(story => 
+                new Date(story.expiresAt) > new Date() && story.userId !== currentUser.id
+            );
+            
+            if (activeStories.length === 0) {
+                return;
+            }
+            
+            // Hikayeleri ekle
+            activeStories.forEach(story => {
+                const storyElement = document.createElement('div');
+                storyElement.className = 'story';
+                
+                storyElement.innerHTML = `
+                    <div class="story-avatar">
+                        <img src="${story.user.avatar}" alt="${story.user.name}">
+                    </div>
+                    <div class="story-username">${story.user.name}</div>
+                `;
+                
+                storyElement.addEventListener('click', function() {
+                    openStory(story);
+                });
+                
+                storiesContainer.appendChild(storyElement);
+            });
+        }
+
+        // Hikaye açma
+        function openStory(story) {
+            document.getElementById('story-user').textContent = `${story.user.name}'ın Hikayesi`;
+            document.getElementById('story-image').src = story.image;
+            document.getElementById('story-text').textContent = story.text;
+            
+            document.getElementById('story-modal').style.display = 'flex';
+            
+            // Hikayeyi 5 saniye sonra otomatik kapat
+            setTimeout(() => {
+                document.getElementById('story-modal').style.display = 'none';
+            }, 5000);
+        }
+
+        // Gönderi işlevselliği
+        function initPosts() {
+            // Gönderi oluşturma modalı
+            document.getElementById('create-post-btn').addEventListener('click', function() {
+                document.getElementById('create-post-modal').style.display = 'flex';
+            });
+
+            document.getElementById('close-modal').addEventListener('click', function() {
+                document.getElementById('create-post-modal').style.display = 'none';
+                resetPostForm();
+            });
+
+            document.getElementById('cancel-post').addEventListener('click', function() {
+                document.getElementById('create-post-modal').style.display = 'none';
+                resetPostForm();
+            });
+
+            // Medya yükleme işlevselliği
+            document.getElementById('upload-image').addEventListener('click', function() {
+                document.getElementById('image-input').click();
+            });
+
+            document.getElementById('upload-video').addEventListener('click', function() {
+                document.getElementById('video-input').click();
+            });
+
+            document.getElementById('upload-audio').addEventListener('click', function() {
+                document.getElementById('audio-input').click();
+            });
+
+            // Dosya girişlerini işleme
+            document.getElementById('image-input').addEventListener('change', function(e) {
+                handleMediaUpload(e, 'image');
+            });
+
+            document.getElementById('video-input').addEventListener('change', function(e) {
+                handleMediaUpload(e, 'video');
+            });
+
+            document.getElementById('audio-input').addEventListener('change', function(e) {
+                handleMediaUpload(e, 'audio');
+            });
+
+            // Gizlilik seçenekleri
+            document.querySelectorAll('.privacy-option-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    document.querySelectorAll('.privacy-option-btn').forEach(b => {
+                        b.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+
+            // Gönderi yayınlama
+            document.getElementById('publish-post').addEventListener('click', function() {
+                const postText = document.getElementById('post-text-input').value;
+                const privacy = document.querySelector('.privacy-option-btn.active').getAttribute('data-privacy');
+                const mediaPreview = document.getElementById('media-preview');
+                
+                if (postText.trim() === '' && mediaPreview.innerHTML === '') {
+                    showToast('Lütfen bir içerik girin veya medya ekleyin!', 'warning');
+                    return;
+                }
+                
+                // Yeni gönderi nesnesi oluştur
+                const newPost = {
+                    id: Date.now(),
+                    userId: currentUser.id,
+                    user: {
+                        name: currentUser.fullname,
+                        username: currentUser.username,
+                        avatar: currentUser.avatar
+                    },
+                    text: postText,
+                    image: mediaPreview.querySelector('img') ? mediaPreview.querySelector('img').src : null,
+                    video: mediaPreview.querySelector('video') ? mediaPreview.querySelector('video').src : null,
+                    audio: mediaPreview.querySelector('audio') ? mediaPreview.querySelector('audio').src : null,
+                    tags: extractTags(postText),
+                    privacy: privacy,
+                    timestamp: new Date().toISOString(),
+                    likes: [],
+                    comments: []
+                };
+                
+                // Gönderilere ekle
+                posts.unshift(newPost);
+                localStorage.setItem('usaklilarPosts', JSON.stringify(posts));
+                
+                // Kullanıcının gönderilerine ekle
+                if (!currentUser.posts) currentUser.posts = [];
+                currentUser.posts.unshift(newPost.id);
+                updateUserData();
+                
+                showToast('Gönderiniz Uşaklı hemşehrilerinizle paylaşıldı!', 'success');
+                
+                // Modalı kapat ve formu sıfırla
+                document.getElementById('create-post-modal').style.display = 'none';
+                resetPostForm();
+                
+                // Akışı güncelle
+                if (document.getElementById('feed-page').classList.contains('active')) {
+                    loadFeed();
+                }
+            });
+        }
+
+        // Medya yükleme işlevi
+        function handleMediaUpload(event, type) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            // Dosya boyutu kontrolü (5MB)
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('Dosya boyutu 5MB\'dan küçük olmalıdır!', 'error');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const mediaPreview = document.getElementById('media-preview');
+                mediaPreview.innerHTML = '';
+                
+                if (type === 'image') {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.className = 'post-image';
+                    mediaPreview.appendChild(img);
+                    
+                    // Kaldırma butonu ekle
+                    const removeBtn = document.createElement('button');
+                    removeBtn.className = 'remove-media';
+                    removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                    removeBtn.addEventListener('click', function() {
+                        mediaPreview.innerHTML = '';
+                    });
+                    mediaPreview.appendChild(removeBtn);
+                } else if (type === 'video') {
+                    const video = document.createElement('video');
+                    video.src = e.target.result;
+                    video.controls = true;
+                    video.className = 'post-video';
+                    mediaPreview.appendChild(video);
+                    
+                    // Kaldırma butonu ekle
+                    const removeBtn = document.createElement('button');
+                    removeBtn.className = 'remove-media';
+                    removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                    removeBtn.addEventListener('click', function() {
+                        mediaPreview.innerHTML = '';
+                    });
+                    mediaPreview.appendChild(removeBtn);
+                } else if (type === 'audio') {
+                    const audio = document.createElement('audio');
+                    audio.src = e.target.result;
+                    audio.controls = true;
+                    audio.className = 'post-audio';
+                    mediaPreview.appendChild(audio);
+                    
+                    // Kaldırma butonu ekle
+                    const removeBtn = document.createElement('button');
+                    removeBtn.className = 'remove-media';
+                    removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                    removeBtn.addEventListener('click', function() {
+                        mediaPreview.innerHTML = '';
+                    });
+                    mediaPreview.appendChild(removeBtn);
+                }
+            };
+            
+            reader.readAsDataURL(file);
+        }
+
+        // Gönderi formunu sıfırlama
+        function resetPostForm() {
+            document.getElementById('post-text-input').value = '';
+            document.getElementById('media-preview').innerHTML = '';
+            document.querySelectorAll('.file-input').forEach(input => {
+                input.value = '';
+            });
+            
+            // Gizliliği public olarak sıfırla
+            document.querySelectorAll('.privacy-option-btn').forEach(b => {
+                b.classList.remove('active');
+            });
+            document.querySelector('[data-privacy="public"]').classList.add('active');
+        }
+
+        // Metinden etiketleri çıkarma
+        function extractTags(text) {
+            const hashtagRegex = /#(\w+)/g;
+            const matches = text.match(hashtagRegex);
+            return matches ? matches.map(tag => tag.substring(1)) : [];
+        }
+
+        // Akışı yükleme
+        function loadFeed() {
+            const postsContainer = document.getElementById('posts-container');
+            postsContainer.innerHTML = '';
+            
+            // Herkese açık gönderileri ve takip edilen kullanıcıların gönderilerini filtrele
+            const publicPosts = posts.filter(post => 
+                post.privacy === 'public' || 
+                currentUser.following.includes(post.userId) ||
+                post.userId === currentUser.id
+            );
+            
+            // Gönderileri tarihe göre sırala (yeniden eskiye)
+            publicPosts.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            if (publicPosts.length === 0) {
+                postsContainer.innerHTML = `
+                    <div class="post" style="text-align: center; padding: 30px;">
+                        <i class="fas fa-newspaper" style="font-size: 3rem; color: #ccc; margin-bottom: 15px;"></i>
+                        <p>Henüz hiç gönderi yok. İlk gönderiyi sen paylaş!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            publicPosts.forEach(post => {
+                const postElement = createPostElement(post);
+                postsContainer.appendChild(postElement);
+            });
+        }
+
+        // Gönderi elementi oluşturma
+        function createPostElement(post) {
+            const postDiv = document.createElement('div');
+            postDiv.className = 'post new-content';
+            
+            // Beğeni durumunu kontrol et
+            const isLiked = post.likes.includes(currentUser.id);
+            const likeIcon = isLiked ? 'fas fa-heart' : 'far fa-heart';
+            const likeClass = isLiked ? 'active' : '';
+            
+            // Zaman formatı
+            const postTime = formatTime(new Date(post.timestamp));
+            
+            // Kullanıcı çevrimiçi durumu
+            const postUser = users.find(u => u.id === post.userId);
+            const onlineStatus = postUser && postUser.isOnline ? 'online' : 'offline';
+            
+            postDiv.innerHTML = `
+                <div class="post-header">
+                    <div class="post-user">
+                        <img src="${post.user.avatar}" alt="Kullanıcı" class="post-avatar">
+                        <div class="post-user-info">
+                            <h3>${post.user.name} ${postUser && postUser.isOnline ? '<span class="online-indicator"></span>' : ''}</h3>
+                            <p>${postTime}</p>
+                        </div>
+                    </div>
+                    <div class="post-privacy">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p class="post-text">${formatPostText(post.text)}</p>
+                    ${post.tags.length > 0 ? `
+                        <div class="post-tags">
+                            ${post.tags.map(tag => `<span class="tag">#${tag}</span>`).join('')}
+                        </div>
+                    ` : ''}
+                    ${post.image ? `<img src="${post.image}" alt="Gönderi resmi" class="post-image">` : ''}
+                    ${post.video ? `<video controls class="post-video"><source src="${post.video}" type="video/mp4"></video>` : ''}
+                    ${post.audio ? `<audio controls class="post-audio"><source src="${post.audio}" type="audio/mpeg"></audio>` : ''}
+                </div>
+                <div class="post-actions">
+                    <div class="action-btn like-btn ${likeClass}" data-post="${post.id}">
+                        <i class="${likeIcon}"></i>
+                        <span class="action-count">${post.likes.length}</span>
+                    </div>
+                    <div class="action-btn comment-btn" data-post="${post.id}">
+                        <i class="far fa-comment"></i>
+                        <span class="action-count">${post.comments.length}</span>
+                    </div>
+                    <div class="action-btn">
+                        <i class="far fa-share-square"></i>
+                        <span>Paylaş</span>
+                    </div>
+                </div>
+                <div class="comments-section" id="comments-${post.id}">
+                    ${post.comments.length > 0 ? post.comments.map(comment => `
+                        <div class="comment">
+                            <img src="${comment.user.avatar}" alt="Kullanıcı" class="comment-avatar">
+                            <div class="comment-content">
+                                <div class="comment-header">
+                                    <span class="comment-user">${comment.user.name}</span>
+                                    <span class="comment-time">${formatTime(new Date(comment.timestamp))}</span>
+                                </div>
+                                <p class="comment-text">${comment.text}</p>
+                                <div class="comment-actions">
+                                    <span class="comment-action">Beğen</span>
+                                    <span class="comment-action">Yanıtla</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('') : ''}
+                    <div class="add-comment">
+                        <input type="text" class="comment-input" placeholder="Yorum ekle..." data-post="${post.id}">
+                        <button class="comment-btn" data-post="${post.id}"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            `;
+            
+            // Etkileşimler için event listener'lar ekle
+            const likeBtn = postDiv.querySelector('.like-btn');
+            likeBtn.addEventListener('click', function() {
+                handleLike(post.id);
+            });
+            
+            const commentBtn = postDiv.querySelector('.comment-btn.action-btn');
+            commentBtn.addEventListener('click', function() {
+                const commentsSection = document.getElementById(`comments-${post.id}`);
+                if (commentsSection.style.display === 'none' || commentsSection.style.display === '') {
+                    commentsSection.style.display = 'block';
+                } else {
+                    commentsSection.style.display = 'none';
+                }
+            });
+            
+            const commentSubmitBtn = postDiv.querySelector('.comment-btn:not(.action-btn)');
+            commentSubmitBtn.addEventListener('click', function() {
+                const commentInput = postDiv.querySelector('.comment-input');
+                const commentText = commentInput.value.trim();
+                
+                if (commentText !== '') {
+                    addComment(post.id, commentText);
+                    commentInput.value = '';
+                }
+            });
+            
+            // Paylaş butonu
+            const shareBtn = postDiv.querySelector('.action-btn:last-child');
+            shareBtn.addEventListener('click', function() {
+                showToast('Paylaşım özelliği yakında gelecek!', 'info');
+            });
+            
+            return postDiv;
+        }
+
+        // Gönderi metnini formatlama (hashtag ve mention'ları vurgula)
+        function formatPostText(text) {
+            // Hashtag'leri vurgula
+            text = text.replace(/#(\w+)/g, '<span class="tag">#$1</span>');
+            
+            // Mention'ları vurgula
+            text = text.replace(/@(\w+)/g, '<span style="color: var(--primary); font-weight: 500;">@$1</span>');
+            
+            return text;
+        }
+
+        // Beğeni işleme
+        function handleLike(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+            
+            const likeIndex = post.likes.indexOf(currentUser.id);
+            
+            if (likeIndex === -1) {
+                // Beğeni ekle
+                post.likes.push(currentUser.id);
+                
+                // Bildirim oluştur (kendi gönderinize beğeni yapmadıysanız)
+                if (post.userId !== currentUser.id) {
+                    const notification = {
+                        id: Date.now(),
+                        userId: post.userId,
+                        type: "like",
+                        fromUser: {
+                            id: currentUser.id,
+                            name: currentUser.fullname,
+                            username: currentUser.username,
+                            avatar: currentUser.avatar
+                        },
+                        postId: postId,
+                        text: "gönderinizi beğendi",
+                        timestamp: new Date().toISOString(),
+                        read: false
+                    };
+                    
+                    notifications.push(notification);
+                    localStorage.setItem('usaklilarNotifications', JSON.stringify(notifications));
+                    updateNotificationCount();
+                }
+            } else {
+                // Beğeniyi kaldır
+                post.likes.splice(likeIndex, 1);
+            }
+            
+            localStorage.setItem('usaklilarPosts', JSON.stringify(posts));
+            
+            // UI'ı güncelle
+            const likeBtn = document.querySelector(`.like-btn[data-post="${postId}"]`);
+            const likeIcon = likeBtn.querySelector('i');
+            const likeCount = likeBtn.querySelector('.action-count');
+            
+            if (likeIndex === -1) {
+                likeIcon.classList.remove('far');
+                likeIcon.classList.add('fas');
+                likeBtn.classList.add('active');
+                likeCount.textContent = post.likes.length;
+            } else {
+                likeIcon.classList.remove('fas');
+                likeIcon.classList.add('far');
+                likeBtn.classList.remove('active');
+                likeCount.textContent = post.likes.length;
+            }
+        }
+
+        // Yorum ekleme
+        function addComment(postId, text) {
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+            
+            const newComment = {
+                id: Date.now(),
+                userId: currentUser.id,
+                user: {
+                    name: currentUser.fullname,
+                    username: currentUser.username,
+                    avatar: currentUser.avatar
+                },
+                text: text,
+                timestamp: new Date().toISOString()
+            };
+            
+            if (!post.comments) post.comments = [];
+            post.comments.push(newComment);
+            localStorage.setItem('usaklilarPosts', JSON.stringify(posts));
+            
+            // Bildirim oluştur (kendi gönderinize yorum yapmadıysanız)
+            if (post.userId !== currentUser.id) {
+                const notification = {
+                    id: Date.now(),
+                    userId: post.userId,
+                    type: "comment",
+                    fromUser: {
+                        id: currentUser.id,
+                        name: currentUser.fullname,
+                        username: currentUser.username,
+                        avatar: currentUser.avatar
+                    },
+                    postId: postId,
+                    text: `gönderinize yorum yaptı: "${text}"`,
+                    timestamp: new Date().toISOString(),
+                    read: false
+                };
+                
+                notifications.push(notification);
+                localStorage.setItem('usaklilarNotifications', JSON.stringify(notifications));
+                updateNotificationCount();
+            }
+            
+            // UI'ı güncelle
+            const commentsSection = document.getElementById(`comments-${postId}`);
+            const commentsContainer = commentsSection.querySelector('.add-comment');
+            
+            const commentElement = document.createElement('div');
+            commentElement.className = 'comment';
+            commentElement.innerHTML = `
+                <img src="${newComment.user.avatar}" alt="Kullanıcı" class="comment-avatar">
+                <div class="comment-content">
+                    <div class="comment-header">
+                        <span class="comment-user">${newComment.user.name}</span>
+                        <span class="comment-time">${formatTime(new Date(newComment.timestamp))}</span>
+                    </div>
+                    <p class="comment-text">${newComment.text}</p>
+                    <div class="comment-actions">
+                        <span class="comment-action">Beğen</span>
+                        <span class="comment-action">Yanıtla</span>
+                    </div>
+                </div>
+            `;
+            
+            commentsSection.insertBefore(commentElement, commentsContainer);
+            
+            // Yorum sayısını güncelle
+            const commentBtn = document.querySelector(`.comment-btn[data-post="${postId}"]`);
+            const commentCount = commentBtn.querySelector('.action-count');
+            commentCount.textContent = post.comments.length;
+        }
+
+        // Arama işlevselliği
+        function initSearch() {
+            const searchInput = document.getElementById('user-search-input');
+            let searchTimeout;
+            
+            searchInput.addEventListener('input', function() {
+                clearTimeout(searchTimeout);
+                const query = this.value.trim();
+                
+                if (query.length < 2) {
+                    document.getElementById('search-results').innerHTML = '';
+                    return;
+                }
+                
+                searchTimeout = setTimeout(() => {
+                    searchUsers(query);
+                }, 300);
+            });
+        }
+
+        // Kullanıcı arama
+        function searchUsers(query) {
+            const results = users.filter(user => 
+                user.id !== currentUser.id && (
+                    user.fullname.toLowerCase().includes(query.toLowerCase()) ||
+                    user.username.toLowerCase().includes(query.toLowerCase()) ||
+                    user.location.toLowerCase().includes(query.toLowerCase())
+                )
+            );
+            
+            displaySearchResults(results);
+        }
+
+        // Arama sonuçlarını gösterme
+        function displaySearchResults(results) {
+            const resultsContainer = document.getElementById('search-results');
+            
+            if (results.length === 0) {
+                resultsContainer.innerHTML = `
+                    <div style="text-align: center; padding: 20px; color: #757575;">
+                        <i class="fas fa-search" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <p>Aranan kriterlere uygun kullanıcı bulunamadı.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            resultsContainer.innerHTML = results.map(user => {
+                const isFollowing = currentUser.following.includes(user.id);
+                const buttonText = isFollowing ? 'Takip Ediliyor' : 'Takip Et';
+                const buttonClass = isFollowing ? 'event-btn' : 'event-btn';
+                const buttonStyle = isFollowing ? 'background-color: var(--success)' : '';
+                
+                return `
+                    <div class="user-result">
+                        <img src="${user.avatar}" alt="Kullanıcı" class="user-avatar">
+                        ${user.isOnline ? '<span class="online-indicator"></span>' : '<span class="offline-indicator"></span>'}
+                        <div class="user-info">
+                            <h3>${user.fullname}</h3>
+                            <p>@${user.username} • ${user.location}</p>
+                        </div>
+                        <button class="${buttonClass} follow-btn" data-user="${user.id}" style="${buttonStyle}">${buttonText}</button>
+                    </div>
+                `;
+            }).join('');
+            
+            // Takip butonlarına event listener ekle
+            document.querySelectorAll('.follow-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const userId = parseInt(this.getAttribute('data-user'));
+                    toggleFollow(userId, this);
+                });
+            });
+        }
+
+        // Takip işlemi
+        function toggleFollow(userId, button) {
+            const userIndex = users.findIndex(u => u.id === userId);
+            if (userIndex === -1) return;
+            
+            const isFollowing = currentUser.following.includes(userId);
+            
+            if (isFollowing) {
+                // Takibi bırak
+                const followIndex = currentUser.following.indexOf(userId);
+                currentUser.following.splice(followIndex, 1);
+                
+                const followerIndex = users[userIndex].followers.indexOf(currentUser.id);
+                users[userIndex].followers.splice(followerIndex, 1);
+                
+                button.textContent = 'Takip Et';
+                button.style.backgroundColor = '';
+                
+                showToast(`${users[userIndex].fullname} artık takip edilmiyor.`, 'info');
+            } else {
+                // Takip et
+                currentUser.following.push(userId);
+                users[userIndex].followers.push(currentUser.id);
+                
+                button.textContent = 'Takip Ediliyor';
+                button.style.backgroundColor = 'var(--success)';
+                
+                showToast(`${users[userIndex].fullname} takip ediliyor.`, 'success');
+                
+                // Bildirim oluştur
+                const notification = {
+                    id: Date.now(),
+                    userId: userId,
+                    type: "follow",
+                    fromUser: {
+                        id: currentUser.id,
+                        name: currentUser.fullname,
+                        username: currentUser.username,
+                        avatar: currentUser.avatar
+                    },
+                    text: "sizi takip etmeye başladı",
+                    timestamp: new Date().toISOString(),
+                    read: false
+                };
+                
+                notifications.push(notification);
+                localStorage.setItem('usaklilarNotifications', JSON.stringify(notifications));
+                updateNotificationCount();
+            }
+            
+            updateUserData();
+            
+            // Üye sayısını güncelle
+            document.getElementById('members-count').textContent = `(${users.length})`;
+            
+            // Profil istatistiklerini güncelle
+            updateProfileStats();
+        }
+
+        // Mesajlaşma işlevselliği
+        function initMessaging() {
+            // Mesaj gönderme
+            document.getElementById('send-message-btn').addEventListener('click', function() {
+                sendMessage();
+            });
+            
+            document.getElementById('chat-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // Yazma göstergesi
+            document.getElementById('chat-input').addEventListener('input', function() {
+                const chatUserName = document.getElementById('chat-user-name').textContent;
+                const toUser = users.find(u => u.fullname === chatUserName);
+                
+                if (toUser && this.value.length > 0) {
+                    // Yazıyor göstergesi göster
+                    showTypingIndicator(toUser.id, true);
+                    
+                    // Yazmayı bırakma zamanlayıcısı
+                    clearTimeout(activeChats[toUser.id]?.typingTimeout);
+                    activeChats[toUser.id].typingTimeout = setTimeout(() => {
+                        showTypingIndicator(toUser.id, false);
+                    }, 1000);
+                }
+            });
+        }
+
+        // Yazma göstergesi
+        function showTypingIndicator(userId, isTyping) {
+            const chatUser = users.find(u => u.id === userId);
+            if (!chatUser) return;
+            
+            const typingIndicator = document.getElementById('typing-indicator');
+            
+            if (isTyping) {
+                typingIndicator.textContent = `${chatUser.fullname} yazıyor...`;
+                typingIndicator.style.display = 'block';
+            } else {
+                typingIndicator.style.display = 'none';
+            }
+        }
+
+        // Konuşmaları yükleme
+        function loadConversations() {
+            const conversationList = document.getElementById('conversation-list');
+            conversationList.innerHTML = '';
+            
+            // Kullanıcının konuşmalarını bul
+            const userConversations = [];
+            const conversationUsers = [];
+            
+            messages.forEach(message => {
+                if (message.from === currentUser.id || message.to === currentUser.id) {
+                    const otherUserId = message.from === currentUser.id ? message.to : message.from;
+                    
+                    if (!conversationUsers.includes(otherUserId)) {
+                        conversationUsers.push(otherUserId);
+                        
+                        const otherUser = users.find(u => u.id === otherUserId);
+                        if (otherUser) {
+                            // Okunmamış mesaj sayısını hesapla
+                            const unreadCount = messages.filter(m => 
+                                m.from === otherUserId && 
+                                m.to === currentUser.id && 
+                                !m.read
+                            ).length;
+                            
+                            userConversations.push({
+                                userId: otherUserId,
+                                user: otherUser,
+                                lastMessage: message,
+                                unread: unreadCount
+                            });
+                        }
+                    }
+                }
+            });
+            
+            if (userConversations.length === 0) {
+                conversationList.innerHTML = `
+                    <div style="text-align: center; padding: 20px; color: #757575;">
+                        <i class="fas fa-comments" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <p>Henüz hiç mesajınız yok.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Konuşmaları son mesaj tarihine göre sırala
+            userConversations.sort((a, b) => new Date(b.lastMessage.timestamp) - new Date(a.lastMessage.timestamp));
+            
+            userConversations.forEach(conversation => {
+                const conversationElement = document.createElement('div');
+                conversationElement.className = 'conversation-item';
+                if (conversation.unread > 0) {
+                    conversationElement.classList.add('active');
+                }
+                
+                conversationElement.innerHTML = `
+                    <img src="${conversation.user.avatar}" alt="Kullanıcı" class="conversation-avatar">
+                    ${conversation.user.isOnline ? '<span class="online-indicator"></span>' : '<span class="offline-indicator"></span>'}
+                    <div class="conversation-info">
+                        <h3>${conversation.user.fullname}</h3>
+                        <p>${conversation.lastMessage.text}</p>
+                    </div>
+                    <span class="conversation-time">${formatTime(new Date(conversation.lastMessage.timestamp))}</span>
+                    ${conversation.unread > 0 ? `<span class="notification-badge">${conversation.unread}</span>` : ''}
+                `;
+                
+                conversationElement.addEventListener('click', function() {
+                    openChat(conversation.user);
+                });
+                
+                conversationList.appendChild(conversationElement);
+            });
+            
+            // Mesaj bildirim sayısını güncelle
+            updateMessageNotificationCount();
+        }
+
+        // Sohbeti açma
+        function openChat(user) {
+            document.getElementById('chat-header').style.display = 'flex';
+            document.getElementById('chat-input-container').style.display = 'flex';
+            document.getElementById('no-chat-selected').style.display = 'none';
+            
+            document.getElementById('chat-user-avatar').src = user.avatar;
+            document.getElementById('chat-user-name').textContent = user.fullname;
+            
+            // Çevrimiçi durumu güncelle
+            const statusText = user.isOnline ? 'Çevrimiçi' : `Son görülme: ${formatTime(new Date(user.lastSeen))}`;
+            document.getElementById('chat-user-status').textContent = statusText;
+            
+            // Mesajları yükle
+            loadMessages(user.id);
+            
+            // Okunmamış mesajları okundu olarak işaretle
+            markMessagesAsRead(user.id);
+            
+            // Aktif sohbeti kaydet
+            activeChats[user.id] = {
+                user: user,
+                lastActivity: new Date()
+            };
+        }
+
+        // Mesajları yükleme
+        function loadMessages(userId) {
+            const chatMessages = document.getElementById('chat-messages');
+            chatMessages.innerHTML = '';
+            
+            // İlgili mesajları filtrele
+            const userMessages = messages.filter(message => 
+                (message.from === currentUser.id && message.to === userId) ||
+                (message.from === userId && message.to === currentUser.id)
+            );
+            
+            // Mesajları tarihe göre sırala
+            userMessages.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
+            
+            if (userMessages.length === 0) {
+                chatMessages.innerHTML = `
+                    <div style="text-align: center; padding: 20px; color: #757575;">
+                        <p>Henüz hiç mesajınız yok. İlk mesajı siz gönderin!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            userMessages.forEach(message => {
+                const messageElement = document.createElement('div');
+                messageElement.className = `message ${message.from === currentUser.id ? 'sent' : 'received'}`;
+                
+                messageElement.innerHTML = `
+                    <div class="message-text">${message.text}</div>
+                    <div class="message-time">${formatTime(new Date(message.timestamp))}</div>
+                `;
+                
+                chatMessages.appendChild(messageElement);
+            });
+            
+            // Scroll'u en alta indir
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Mesaj gönderme
+        function sendMessage() {
+            const chatInput = document.getElementById('chat-input');
+            const messageText = chatInput.value.trim();
+            
+            if (messageText === '') return;
+            
+            const chatUserName = document.getElementById('chat-user-name').textContent;
+            const toUser = users.find(u => u.fullname === chatUserName);
+            
+            if (!toUser) return;
+            
+            const newMessage = {
+                id: Date.now(),
+                conversationId: `${currentUser.id}_${toUser.id}`,
+                from: currentUser.id,
+                to: toUser.id,
+                text: messageText,
+                timestamp: new Date().toISOString(),
+                read: false
+            };
+            
+            messages.push(newMessage);
+            localStorage.setItem('usaklilarMessages', JSON.stringify(messages));
+            
+            // UI'a mesajı ekle
+            const chatMessages = document.getElementById('chat-messages');
+            const messageElement = document.createElement('div');
+            messageElement.className = 'message sent';
+            
+            messageElement.innerHTML = `
+                <div class="message-text">${messageText}</div>
+                <div class="message-time">${formatTime(new Date())}</div>
+            `;
+            
+            chatMessages.appendChild(messageElement);
+            chatInput.value = '';
+            
+            // Scroll'u en alta indir
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Yazma göstergesini gizle
+            showTypingIndicator(toUser.id, false);
+            
+            // Bildirim oluştur
+            const notification = {
+                id: Date.now(),
+                userId: toUser.id,
+                type: "message",
+                fromUser: {
+                    id: currentUser.id,
+                    name: currentUser.fullname,
+                    username: currentUser.username,
+                    avatar: currentUser.avatar
+                },
+                text: `size bir mesaj gönderdi: "${messageText}"`,
+                timestamp: new Date().toISOString(),
+                read: false
+            };
+            
+            notifications.push(notification);
+            localStorage.setItem('usaklilarNotifications', JSON.stringify(notifications));
+            updateNotificationCount();
+            
+            // Konuşma listesini güncelle
+            loadConversations();
+        }
+
+        // Mesajları okundu olarak işaretleme
+        function markMessagesAsRead(userId) {
+            let updated = false;
+            
+            messages.forEach(message => {
+                if (message.to === currentUser.id && message.from === userId && !message.read) {
+                    message.read = true;
+                    updated = true;
+                }
+            });
+            
+            if (updated) {
+                localStorage.setItem('usaklilarMessages', JSON.stringify(messages));
+                updateNotificationCount();
+                loadConversations();
+            }
+        }
+
+        // Tüm bildirimleri okundu olarak işaretleme
+        function markAllNotificationsAsRead() {
+            let updated = false;
+            
+            notifications.forEach(notification => {
+                if (notification.userId === currentUser.id && !notification.read) {
+                    notification.read = true;
+                    updated = true;
+                }
+            });
+            
+            if (updated) {
+                localStorage.setItem('usaklilarNotifications', JSON.stringify(notifications));
+                updateNotificationCount();
+            }
+        }
+
+        // Bildirim işlevselliği
+        function initNotifications() {
+            // Bildirim sayısını güncelle
+            updateNotificationCount();
+        }
+
+        // Bildirimleri yükleme
+        function loadNotifications() {
+            const notificationsList = document.getElementById('notifications-list');
+            notificationsList.innerHTML = '';
+            
+            // Kullanıcının bildirimlerini filtrele
+            const userNotifications = notifications.filter(n => n.userId === currentUser.id);
+            
+            if (userNotifications.length === 0) {
+                notificationsList.innerHTML = `
+                    <div style="text-align: center; padding: 20px; color: #757575;">
+                        <i class="fas fa-bell" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <p>Henüz hiç bildiriminiz yok.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Bildirimleri tarihe göre sırala
+            userNotifications.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            userNotifications.forEach(notification => {
+                const notificationElement = document.createElement('div');
+                notificationElement.className = `notification-item ${notification.read ? '' : 'unread'}`;
+                
+                notificationElement.innerHTML = `
+                    <div style="display: flex; align-items: center;">
+                        <img src="${notification.fromUser.avatar}" alt="Kullanıcı" style="width: 40px; height: 40px; border-radius: 50%; margin-right: 10px;">
+                        <div>
+                            <p><strong>${notification.fromUser.name}</strong> ${notification.text}</p>
+                            <small>${formatTime(new Date(notification.timestamp))}</small>
+                        </div>
+                    </div>
+                `;
+                
+                notificationElement.addEventListener('click', function() {
+                    // Bildirimi okundu olarak işaretle
+                    if (!notification.read) {
+                        notification.read = true;
+                        localStorage.setItem('usaklilarNotifications', JSON.stringify(notifications));
+                        updateNotificationCount();
+                        loadNotifications();
+                    }
+                    
+                    // Bildirim türüne göre işlem yap
+                    if (notification.type === 'like' || notification.type === 'comment') {
+                        // Gönderi sayfasına git
+                        document.querySelectorAll('.nav-item').forEach(nav => {
+                            nav.classList.remove('active');
+                        });
+                        document.querySelectorAll('.page').forEach(page => {
+                            page.classList.remove('active');
+                        });
+                        document.querySelector('[data-page="feed-page"]').classList.add('active');
+                        document.getElementById('feed-page').classList.add('active');
+                        loadFeed();
+                    } else if (notification.type === 'follow') {
+                        // Profil sayfasına git
+                        document.querySelectorAll('.nav-item').forEach(nav => {
+                            nav.classList.remove('active');
+                        });
+                        document.querySelectorAll('.page').forEach(page => {
+                            page.classList.remove('active');
+                        });
+                        document.querySelector('[data-page="profile-page"]').classList.add('active');
+                        document.getElementById('profile-page').classList.add('active');
+                        loadUserProfile();
+                    } else if (notification.type === 'message') {
+                        // Mesajlar sayfasına git
+                        document.querySelectorAll('.nav-item').forEach(nav => {
+                            nav.classList.remove('active');
+                        });
+                        document.querySelectorAll('.page').forEach(page => {
+                            page.classList.remove('active');
+                        });
+                        document.querySelector('[data-page="messages-page"]').classList.add('active');
+                        document.getElementById('messages-page').classList.add('active');
+                        loadConversations();
+                        
+                        // İlgili kullanıcıyla sohbeti aç
+                        const fromUser = users.find(u => u.id === notification.fromUser.id);
+                        if (fromUser) {
+                            openChat(fromUser);
+                        }
+                    }
+                });
+                
+                notificationsList.appendChild(notificationElement);
+            });
+        }
+
+        // Bildirim sayısını güncelleme
+        function updateNotificationCount() {
+            const unreadCount = notifications.filter(n => n.userId === currentUser.id && !n.read).length;
+            const notificationBadge = document.getElementById('notification-count');
+            
+            if (unreadCount > 0) {
+                notificationBadge.textContent = unreadCount;
+                notificationBadge.style.display = 'flex';
+            } else {
+                notificationBadge.style.display = 'none';
+            }
+        }
+
+        // Mesaj bildirim sayısını güncelleme
+        function updateMessageNotificationCount() {
+            const unreadMessages = messages.filter(m => 
+                m.to === currentUser.id && !m.read
+            ).length;
+            
+            const messageBadge = document.getElementById('message-notification-count');
+            
+            if (unreadMessages > 0) {
+                messageBadge.textContent = unreadMessages;
+                messageBadge.style.display = 'flex';
+            } else {
+                messageBadge.style.display = 'none';
+            }
+        }
+
+        // Üyeleri yükleme
+        function loadMembers() {
+            const membersList = document.getElementById('members-list');
+            membersList.innerHTML = '';
+            
+            // Mevcut kullanıcıyı filtrele
+            const otherUsers = users.filter(user => user.id !== currentUser.id);
+            
+            if (otherUsers.length === 0) {
+                membersList.innerHTML = `
+                    <div style="text-align: center; padding: 20px; color: #757575;">
+                        <i class="fas fa-users" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <p>Henüz başka üye yok.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            otherUsers.forEach(user => {
+                const isFollowing = currentUser.following.includes(user.id);
+                const buttonText = isFollowing ? 'Takip Ediliyor' : 'Takip Et';
+                const buttonClass = isFollowing ? 'event-btn' : 'event-btn';
+                const buttonStyle = isFollowing ? 'background-color: var(--success)' : '';
+                
+                const memberElement = document.createElement('div');
+                memberElement.className = 'post';
+                
+                memberElement.innerHTML = `
+                    <div class="post-header">
+                        <div class="post-user">
+                            <img src="${user.avatar}" alt="Kullanıcı" class="post-avatar">
+                            ${user.isOnline ? '<span class="online-indicator"></span>' : '<span class="offline-indicator"></span>'}
+                            <div class="post-user-info">
+                                <h3>${user.fullname}</h3>
+                                <p>@${user.username} • ${user.location}</p>
+                            </div>
+                        </div>
+                        <button class="${buttonClass} follow-btn" data-user="${user.id}" style="${buttonStyle}">${buttonText}</button>
+                    </div>
+                `;
+                
+                membersList.appendChild(memberElement);
+            });
+            
+            // Takip butonlarına event listener ekle
+            document.querySelectorAll('.follow-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const userId = parseInt(this.getAttribute('data-user'));
+                    toggleFollow(userId, this);
+                });
+            });
+            
+            // Üye sayısını güncelle
+            document.getElementById('members-count').textContent = `(${users.length})`;
+        }
+
+        // Kullanıcı profilini yükleme
+        function loadUserProfile() {
+            // Kullanıcı bilgilerini güncelle
+            updateProfileInfo();
+            
+            // Kullanıcı gönderilerini yükle
+            loadUserPosts();
+        }
+
+        // Kullanıcı gönderilerini yükleme
+        function loadUserPosts() {
+            const userPostsContainer = document.getElementById('user-posts');
+            userPostsContainer.innerHTML = '';
+            
+            // Kullanıcının gönderilerini filtrele
+            const userPosts = posts.filter(post => post.userId === currentUser.id);
+            
+            if (userPosts.length === 0) {
+                userPostsContainer.innerHTML = `
+                    <div style="text-align: center; padding: 20px; color: #757575;">
+                        <i class="fas fa-newspaper" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                        <p>Henüz hiç gönderiniz yok. İlk gönderiyi paylaşın!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Gönderileri tarihe göre sırala
+            userPosts.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+            
+            userPosts.forEach(post => {
+                const postElement = createPostElement(post);
+                userPostsContainer.appendChild(postElement);
+            });
+        }
+
+        // Ayarlar işlevselliği
+        function initSettings() {
+            // Çıkış butonu
+            document.getElementById('logout-btn').addEventListener('click', function() {
+                if (confirm('Çıkış yapmak istediğinizden emin misiniz?')) {
+                    // Çevrimdışı duruma geç
+                    currentUser.isOnline = false;
+                    currentUser.lastSeen = new Date().toISOString();
+                    updateUserData();
+                    
+                    currentUser = null;
+                    localStorage.removeItem('currentUser');
+                    showAuth();
+                    
+                    showToast('Başarıyla çıkış yapıldı.', 'success');
+                }
+            });
+            
+            // Profil düzenleme butonu
+            document.getElementById('edit-profile-settings').addEventListener('click', function() {
+                document.getElementById('edit-profile-modal').style.display = 'flex';
+            });
+            
+            // Karanlık mod
+            document.getElementById('dark-mode-toggle').addEventListener('change', function() {
+                if (this.checked) {
+                    document.body.classList.add('dark-mode');
+                    showToast('Karanlık mod etkinleştirildi.', 'success');
+                } else {
+                    document.body.classList.remove('dark-mode');
+                    showToast('Karanlık mod devre dışı bırakıldı.', 'info');
+                }
+            });
+            
+            // Bildirim ayarları
+            document.getElementById('notifications-toggle').addEventListener('change', function() {
+                if (this.checked) {
+                    showToast('Bildirimler etkinleştirildi.', 'success');
+                } else {
+                    showToast('Bildirimler devre dışı bırakıldı.', 'info');
+                }
+            });
+        }
+
+        // Profil düzenleme işlevselliği
+        function initProfileEdit() {
+            // Profil düzenleme butonu
+            document.getElementById('edit-profile-btn').addEventListener('click', function() {
+                document.getElementById('edit-profile-modal').style.display = 'flex';
+                
+                // Mevcut değerleri düzenleme formuna yerleştir
+                document.getElementById('edit-name-input').value = currentUser.fullname;
+                document.getElementById('edit-bio-input').value = currentUser.bio;
+                document.getElementById('edit-location-input').value = currentUser.location;
+                document.getElementById('edit-profile-avatar').src = currentUser.avatar;
+                
+                // İlgi alanlarını ayarla
+                const interestsContainer = document.getElementById('edit-interests-container');
+                interestsContainer.innerHTML = '';
+                currentUser.interests.forEach(interest => {
+                    const interestTag = document.createElement('span');
+                    interestTag.className = 'interest-tag';
+                    interestTag.textContent = interest;
+                    interestTag.addEventListener('click', function() {
+                        this.remove();
+                    });
+                    interestsContainer.appendChild(interestTag);
+                });
+            });
+
+            document.getElementById('close-edit-modal').addEventListener('click', function() {
+                document.getElementById('edit-profile-modal').style.display = 'none';
+            });
+
+            document.getElementById('cancel-edit').addEventListener('click', function() {
+                document.getElementById('edit-profile-modal').style.display = 'none';
+            });
+
+            // Profil fotoğrafı değiştirme
+            document.getElementById('change-avatar-btn').addEventListener('click', function() {
+                document.getElementById('avatar-input').click();
+            });
+
+            document.getElementById('avatar-input').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                // Dosya türü kontrolü
+                if (!file.type.match('image.*')) {
+                    showToast('Lütfen bir resim dosyası seçin!', 'error');
+                    return;
+                }
+                
+                // Dosya boyutu kontrolü (2MB)
+                if (file.size > 2 * 1024 * 1024) {
+                    showToast('Dosya boyutu 2MB\'dan küçük olmalıdır!', 'error');
+                    return;
+                }
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('edit-profile-avatar').src = e.target.result;
+                };
+                
+                reader.readAsDataURL(file);
+            });
+
+            // İlgi alanı ekleme
+            document.getElementById('add-interest-btn').addEventListener('click', function() {
+                const newInterestInput = document.getElementById('new-interest-input');
+                const newInterest = newInterestInput.value.trim();
+                
+                if (newInterest !== '') {
+                    const interestsContainer = document.getElementById('edit-interests-container');
+                    
+                    const interestTag = document.createElement('span');
+                    interestTag.className = 'interest-tag';
+                    interestTag.textContent = newInterest;
+                    
+                    interestsContainer.appendChild(interestTag);
+                    newInterestInput.value = '';
+                    
+                    // Yeni etikete event listener ekle
+                    interestTag.addEventListener('click', function() {
+                        this.remove();
+                    });
+                }
+            });
+
+            // Profili kaydetme
+            document.getElementById('save-profile').addEventListener('click', function() {
+                // Mevcut kullanıcı verilerini güncelle
+                currentUser.fullname = document.getElementById('edit-name-input').value;
+                currentUser.bio = document.getElementById('edit-bio-input').value;
+                currentUser.location = document.getElementById('edit-location-input').value;
+                currentUser.avatar = document.getElementById('edit-profile-avatar').src;
+                
+                // İlgi alanlarını güncelle
+                currentUser.interests = [];
+                document.querySelectorAll('#edit-interests-container .interest-tag').forEach(tag => {
+                    currentUser.interests.push(tag.textContent);
+                });
+                
+                // Kullanıcı verilerini güncelle
+                updateUserData();
+                
+                // Profil bilgilerini güncelle
+                updateProfileInfo();
+                
+                showToast('Profil bilgileriniz başarıyla güncellendi!', 'success');
+                document.getElementById('edit-profile-modal').style.display = 'none';
+            });
+        }
+
+        // Profil bilgilerini güncelleme
+        function updateProfileInfo() {
+            document.getElementById('profile-name').textContent = currentUser.fullname;
+            document.getElementById('profile-bio').textContent = currentUser.bio;
+            document.getElementById('profile-avatar').src = currentUser.avatar;
+            
+            // İlgi alanlarını güncelle
+            const profileInterests = document.getElementById('profile-interests');
+            profileInterests.innerHTML = '';
+            currentUser.interests.forEach(interest => {
+                const interestTag = document.createElement('span');
+                interestTag.className = 'interest-tag';
+                interestTag.textContent = interest;
+                profileInterests.appendChild(interestTag);
+            });
+            
+            // İstatistikleri güncelle
+            updateProfileStats();
+        }
+
+        // Profil istatistiklerini güncelleme
+        function updateProfileStats() {
+            document.getElementById('stat-followers').querySelector('.stat-value').textContent = currentUser.followers ? currentUser.followers.length : 0;
+            document.getElementById('stat-following').querySelector('.stat-value').textContent = currentUser.following ? currentUser.following.length : 0;
+            document.getElementById('stat-posts').querySelector('.stat-value').textContent = currentUser.posts ? currentUser.posts.length : 0;
+        }
+
+        // Kullanıcı verilerini güncelleme
+        function updateUserData() {
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            
+            const userIndex = users.findIndex(u => u.id === currentUser.id);
+            if (userIndex !== -1) {
+                users[userIndex] = currentUser;
+                localStorage.setItem('usaklilarUsers', JSON.stringify(users));
+            }
+        }
+
+        // Çevrimiçi durumu güncelleme
+        function updateOnlineStatus() {
+            currentUser.isOnline = true;
+            currentUser.lastSeen = new Date().toISOString();
+            updateUserData();
+            
+            // Sayfa kapatıldığında çevrimdışı duruma geç
+            window.addEventListener('beforeunload', function() {
+                currentUser.isOnline = false;
+                currentUser.lastSeen = new Date().toISOString();
+                updateUserData();
+            });
+        }
+
+        // Zaman formatlama
+        function formatTime(date) {
+            const now = new Date();
+            const diffMs = now - date;
+            const diffMins = Math.floor(diffMs / 60000);
+            const diffHours = Math.floor(diffMs / 3600000);
+            const diffDays = Math.floor(diffMs / 86400000);
+            
+            if (diffMins < 1) {
+                return 'Şimdi';
+            } else if (diffMins < 60) {
+                return `${diffMins} dk önce`;
+            } else if (diffHours < 24) {
+                return `${diffHours} sa önce`;
+            } else if (diffDays < 7) {
+                return `${diffDays} gün önce`;
+            } else {
+                return date.toLocaleDateString('tr-TR');
+            }
+        }
+
+        // Toast bildirimi gösterme
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            let icon = 'info-circle';
+            if (type === 'success') icon = 'check-circle';
+            if (type === 'error') icon = 'exclamation-circle';
+            if (type === 'warning') icon = 'exclamation-triangle';
+            
+            toast.innerHTML = `
+                <i class="fas fa-${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // 3 saniye sonra toast'ı kaldır
+            setTimeout(() => {
+                toast.remove();
+            }, 3000);
+        }
+
+        // Sayfa görünümlerini yönetme
+        function showAuth() {
+            document.getElementById('auth-page').style.display = 'flex';
+            document.getElementById('app-container').style.display = 'none';
+        }
+
+        function showApp() {
+            document.getElementById('auth-page').style.display = 'none';
+            document.getElementById('app-container').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
